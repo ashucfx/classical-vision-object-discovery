@@ -40,3 +40,17 @@ def test_touching_mixed_fruit_and_uneven_lighting_remain_processable():
     result = detect(image, {"segmentation": {"min_area": 120}, "watershed": {"min_peak_distance": 12}})
     assert result["total"] >= 1
     assert result["method"].startswith("classical")
+
+
+def test_assignment_photo_run_has_unique_ids_and_instance_mask():
+    from pathlib import Path
+    from src.preprocessing import load_image
+    image_path = Path(__file__).parents[1] / "data" / "input" / "apples_and_oranges.jpg"
+    if not image_path.exists():
+        return
+    image = load_image(image_path)
+    result = detect(image)
+    assert result["total"] > 0
+    assert len({d["id"] for d in result["detections"]}) == result["total"]
+    assert result["labels"].shape == result["mask"].shape == image.shape[:2]
+    assert result["counts"]["apple"] + result["counts"]["orange"] + result["counts"]["uncertain"] == result["total"]

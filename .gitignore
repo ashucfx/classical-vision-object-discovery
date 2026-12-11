@@ -10,6 +10,9 @@ outputs/*
 !outputs/.gitkeep
 !outputs/example_failure/
 outputs/example_failure/*
+!outputs/example_run/
+outputs/example_run/*
 data/input/*
 !data/input/Bowl_of_fruit.jpg
+!data/input/apples_and_oranges.jpg
 *.tmp

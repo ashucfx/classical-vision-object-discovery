@@ -6,15 +6,21 @@ preprocessing:
 segmentation:
   saturation_floor: 22
   value_floor: 28
+  green_hue_min: 30
+  green_hue_max: 100
+  green_saturation_floor: 35
   adaptive_block_size: 31
   adaptive_c: 3
   morph_kernel: 5
   min_area: 350
+  min_area_fraction: 0.003
   max_area_fraction: 0.45
 watershed:
   distance_fraction: 0.38
   min_peak_distance: 14
+  peak_merge_distance: 18
 classification:
   uncertainty_margin: 0.12
+  green_apple_hue: [25, 100]
 visualization:
   box_thickness: 2
