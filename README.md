@@ -85,7 +85,7 @@ The command creates `annotated.jpg`, `segmentation_contours.jpg`, `segmentation_
 
 ## 📸 Example output
 
-The checked-in Commons sample is a genuine source image, and the files under `outputs/example_failure/` come from running the actual implementation on it. They are included to make the current failure inspectable, not as ground truth: visual review found background false positives and missed fruit. This particular scene contains three green apples and six oranges, so it does not match the suggested 4–5 of each. It is not suitable as a successful assignment submission. Summary JSON contains per-instance IDs, labels, scores, features, counts, and processing time.
+The checked-in Commons sample is a genuine source image, and the files under `outputs/example_failure/` come from running the actual implementation on it. This is a documented failure, not a successful assignment result: visual review found three detections on bowl/background regions and missed the visible fruit. The photo itself contains three green apples and six oranges, so it also differs from the suggested 4–5 instances per class. No ground-truth annotations or real-image precision/recall/IoU measurements are available. Do not present this output as correct detection. Attribution is in `data/IMAGE_ATTRIBUTION.md`.
 
 ## 🧪 Tests and performance
 
