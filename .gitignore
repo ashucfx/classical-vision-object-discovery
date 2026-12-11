@@ -8,6 +8,8 @@ dist/
 *.egg-info/
 outputs/*
 !outputs/.gitkeep
+!outputs/example_failure/
+outputs/example_failure/*
 data/input/*
 !data/input/Bowl_of_fruit.jpg
 *.tmp
