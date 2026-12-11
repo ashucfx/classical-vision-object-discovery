@@ -1,0 +1,20 @@
+preprocessing:
+  bilateral_d: 5
+  bilateral_sigma_color: 35
+  bilateral_sigma_space: 35
+  normalize_illumination: true
+segmentation:
+  saturation_floor: 22
+  value_floor: 28
+  adaptive_block_size: 31
+  adaptive_c: 3
+  morph_kernel: 5
+  min_area: 350
+  max_area_fraction: 0.45
+watershed:
+  distance_fraction: 0.38
+  min_peak_distance: 14
+classification:
+  uncertainty_margin: 0.12
+visualization:
+  box_thickness: 2
