@@ -9,5 +9,5 @@ dist/
 outputs/*
 !outputs/.gitkeep
 data/input/*
-!data/.gitkeep
+!data/input/Bowl_of_fruit.jpg
 *.tmp

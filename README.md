@@ -75,11 +75,17 @@ Optional configuration:
 python main.py --input path/to/photo.jpg --output outputs/ --config configs/default.yaml
 ```
 
-The input photograph is not included because none was provided with the project. Place an authorized photograph at `data/input/fruits.jpg` or pass another path. The command creates `annotated.jpg`, `segmentation_contours.jpg`, `segmentation_mask.png`, and `detection_summary.json`.
+An openly licensed sample photograph is included at `data/input/Bowl_of_fruit.jpg`; attribution is in [data/IMAGE_ATTRIBUTION.md](data/IMAGE_ATTRIBUTION.md). Run the example with:
+
+```bash
+python main.py --input data/input/Bowl_of_fruit.jpg --output outputs/
+```
+
+The command creates `annotated.jpg`, `segmentation_contours.jpg`, `segmentation_mask.png`, and `detection_summary.json`.
 
 ## 📸 Example output
 
-No real input photograph was present in the repository at implementation time, so no screenshots or example detections are shown. The output artifacts are generated from the actual input at runtime; see `docs/methodology.md` for an evaluation protocol. Summary JSON contains per-instance IDs, labels, scores, features, counts, and processing time.
+The checked-in Commons sample is a genuine source image, and the files under `outputs/example_failure/` come from running the actual implementation on it. They are included to make the current failure inspectable, not as ground truth: visual review found background false positives and missed fruit. This particular scene contains three green apples and six oranges, so it does not match the suggested 4–5 of each. It is not suitable as a successful assignment submission. Summary JSON contains per-instance IDs, labels, scores, features, counts, and processing time.
 
 ## 🧪 Tests and performance
 

@@ -12,7 +12,11 @@ def segment_candidates(image: np.ndarray, config: dict | None = None) -> np.ndar
     # Red wraps the hue range; orange occupies the middle. A mild saturation
     # floor keeps achromatic background out while retaining shaded fruit.
     colorful = s >= int(cfg.get("saturation_floor", 22))
-    red_orange = (h <= 32) | (h >= 170)
+    hue_min = int(cfg.get("hue_min", 0))
+    hue_max = int(cfg.get("hue_max", 40))
+    hue_min_2 = int(cfg.get("hue_min_2", 170))
+    hue_max_2 = int(cfg.get("hue_max_2", 180))
+    red_orange = ((h >= hue_min) & (h <= hue_max)) | ((h >= hue_min_2) & (h <= hue_max_2))
     fruit_color = colorful & red_orange & (v >= int(cfg.get("value_floor", 28)))
     # Local luminance contrast recovers low-saturation highlights/shadows.
     l = lab[:, :, 0]
@@ -21,8 +25,7 @@ def segment_candidates(image: np.ndarray, config: dict | None = None) -> np.ndar
                                   cv2.THRESH_BINARY_INV, block,
                                   float(cfg.get("adaptive_c", 3)))
     mask = np.where(fruit_color, 255, 0).astype(np.uint8)
-    # Keep adaptive contrast as a weak supplemental cue only within pixels
-    # already having some chroma; this avoids textured neutral backgrounds.
+    # Adaptive contrast supplements colorful proposals, restricted by chroma.
     mask = cv2.bitwise_or(mask, cv2.bitwise_and(local, np.where(s >= max(10, int(cfg.get("saturation_floor", 22)) // 2), 255, 0).astype(np.uint8)))
     k = max(1, int(cfg.get("morph_kernel", 5)))
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
